@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Письмо Деду Морозу — Лицензия Minecraft</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0d2b1d 100%);
+      font-family: 'Rubik', sans-serif;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Снежинки на фоне */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #e2e8f0;
+      opacity: 0.7;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Карточка-письмо */
+    .letter-card {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 4px solid #3c8527;
+      box-shadow:
+        0 0 0 4px #1d1d21,
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 36px 32px;
+    }
+
+    /* Шапка в стиле Minecraft */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      border-bottom: 3px dashed #334155;
+      padding-bottom: 20px;
+    }
+
+    .mc-badge {
+      display: inline-block;
+      background: #3c8527;
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 8px 14px;
+      border: 2px solid #52a535;
+      border-bottom-color: #2a5f1b;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(18px, 4vw, 24px);
+      line-height: 1.5;
+      color: #fef08a;
+      text-shadow: 3px 3px 0 #713f12;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* Текст письма */
+    .content {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .content p {
+      margin-bottom: 16px;
+    }
+
+    .highlight {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .achievements {
+      background: rgba(15, 23, 42, 0.7);
+      border: 2px solid #334155;
+      border-left: 5px solid #22c55e;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .achievements h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #fbbf24;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .achievements ul {
+      list-style: none;
+    }
+
+    .achievements li {
+      margin-bottom: 8px;
+      padding-left: 24px;
+      position: relative;
+      font-size: 15px;
+    }
+
+    .achievements li::before {
+      content: "🟩";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 12px;
+    }
+
+    /* Подарок */
+    .gift-box {
+      background: linear-gradient(135deg, rgba(60, 133, 39, 0.25), rgba(15, 23, 42, 0.8));
+      border: 2px solid #4ade80;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .gift-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: #4ade80;
+      margin-bottom: 8px;
+    }
+
+    .gift-desc {
+      font-size: 15px;
+      color: #f1f5f9;
+    }
+
+    /* Подпись */
+    .signature {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 3px dashed #334155;
+    }
+
+    .sig-text {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .sig-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: #38bdf8;
+      margin-top: 6px;
+    }
+
+    /* Кнопка Minecraft */
+    .mc-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 14px 20px;
+      background: #3c8527;
+      color: #ffffff;
+      border: none;
+      border-top: 4px solid #63b948;
+      border-left: 4px solid #63b948;
+      border-bottom: 4px solid #224d16;
+      border-right: 4px solid #224d16;
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .mc-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .mc-btn:active {
+      transform: translateY(2px);
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      color: #4ade80;
+      font-weight: 600;
+      min-height: 22px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .status-msg.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-container" id="snow"></div>
+
+  <main class="letter-card">
+    <header class="header">
+      <div class="mc-badge">🎅 ПИСЬМО НА СЕВЕРНЫЙ ПОЛЮС ❄️</div>
+      <h1>Дорогой Дед Мороз!</h1>
+      <p class="subtitle">Официальный запрос в преддверии Нового 2027 года</p>
+    </header>
+
+    <section class="content">
+      <p>
+        Привет, Дедушка Мороз! 👋 Весь этот год я старался не сидеть без дела,
+        прокачивал свои скиллы и вёл себя вполне достойно (ну, почти всегда 😄).
+      </p>
+
+      <div class="achievements">
+        <h3>🏆 МОИ ДОСТИЖЕНИЯ ЗА ГОД:</h3>
+        <ul>
+          <li>Успешно разбирался с кодом, скриптами и новыми проектами 💻</li>
+          <li>Усердно ходил на тренировки и держал форму 🥊</li>
+          <li>Заботился о своей кошке и помогал близким 🐾</li>
+          <li>Достаточно намучился с пиратскими лаунчерами 😤</li>
+        </ul>
+      </div>
+
+      <p>
+        В этом году у меня к тебе одно, но <span class="highlight">очень важное</span> желание.
+        Оно не занимает много места под ёлкой, но подарит кучу эмоций на весь следующий год!
+      </p>
+
+      <div class="gift-box">
+        <div class="gift-title">🎁 ГЛАВНЫЙ ПОДАРОК:</div>
+        <div class="gift-desc">
+          Официальная лицензия <strong>Minecraft: Java & Bedrock Edition</strong> ⛏️✨<br>
+          <small style="color: #94a3b8;">(чтобы спокойно играть на лицензионных серверах и со своим скином)</small>
+        </div>
+      </div>
+
+      <p>
+        Обещаю, что первым делом построю в мире огромную новогоднюю ёлку и не буду
+        взрывать её динамитом (по крайней мере, в первый день 🧨).
+      </p>
+    </section>
+
+    <footer class="signature">
+      <div class="sig-text">
+        С наилучшими пожеланиями,<br>
+        <div class="sig-name">Вадим 🎮</div>
+      </div>
+
+      <button class="mc-btn" id="sendBtn">ОТПРАВИТЬ ДЕДУ МОРОЗУ</button>
+    </footer>
+
+    <div class="status-msg" id="statusMsg"></div>
+  </main>
+
+  <script>
+    // Генерация снежинок
+    const snowContainer = document.getElementById('snow');
+    const flakes = ['❄', '❅', '❆', '•'];
+
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    // Реакция на кнопку
+    const sendBtn = document.getElementById('sendBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    sendBtn.addEventListener('click', () => {
+      sendBtn.textContent = 'ОТПРАВЛЕНО! ✅';
+      sendBtn.disabled = true;
+      sendBtn.style.background = '#2a5f1b';
+      sendBtn.style.cursor = 'default';
+
+      statusMsg.textContent = '🎉 Письмо успешно доставлено на Северный полюс! Ждём лицензию под ёлкой! 🎄';
+      statusMsg.classList.add('show');
+    });
+  </script>
+</body>
+</html>
